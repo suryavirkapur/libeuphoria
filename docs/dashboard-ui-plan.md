@@ -1,4 +1,4 @@
-> Historical 1.x material. The current 2.0 contract is in [README.md](../README.md) and [v2.md](v2.md).
+> Historical 1.x material. The current contract is in [README.md](../README.md) and [v2.md](v2.md).
 
 # Dashboard UI improvement plan
 

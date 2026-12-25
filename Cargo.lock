@@ -1433,7 +1433,7 @@ checksum = "6800badb6cb2082ffd7b6a67e6125bb39f18782f793520caee8cb8846be06112"
 
 [[package]]
 name = "libeuphoria-core"
-version = "2.0.0"
+version = "0.0.1"
 dependencies = [
  "criterion",
  "fastembed",
@@ -1451,7 +1451,7 @@ dependencies = [
 
 [[package]]
 name = "libeuphoria-py"
-version = "2.0.0"
+version = "0.0.1"
 dependencies = [
  "libeuphoria-core",
  "pyo3",

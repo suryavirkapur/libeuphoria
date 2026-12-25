@@ -1,9 +1,9 @@
 [package]
 name = "libeuphoria-py"
-version = "2.0.0"
+version = "0.0.1"
 edition = "2021"
 description = "PyO3 bindings and CLI for the Libeuphoria Markdown knowledge vault"
-license = "MIT"
+license = "Apache-2.0"
 authors = ["Archit Singh <archit15singh@gmail.com>"]
 repository = "https://github.com/suryavirkapur/libeuphoria"
 publish = false

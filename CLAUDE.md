@@ -1,6 +1,6 @@
 # Libeuphoria contributor guide
 
-Libeuphoria 2.0 is a Markdown knowledge vault with a disposable SQLite search index. Existing Claude Code/Codex runtimes do learning and consolidation. Read README.md and docs/v2.md for the current product contract; docs/plans/libeuphoria-v2.md records the implementation scope.
+Libeuphoria is a Markdown knowledge vault with a disposable SQLite search index. Existing Claude Code/Codex runtimes do learning and consolidation. Read README.md and docs/v2.md for the current product contract; docs/plans/libeuphoria-v2.md records the implementation scope.
 
 ## Build and verify
 
@@ -57,4 +57,4 @@ The low-level engine still exposes its database-only clocks and methods for libr
 
 ## Changes and release
 
-This is a breaking 2.0 interface: no automatic personal DB migration, old dashboard, snippet injection or compatibility CLI. Reuse the engine while keeping the user-facing workflow coherent. Update README.md, this guide and affected operational docs when behavior changes. Run relevant checks before a PR; describe behavior, migration implications, evidence and limits. A PR request does not authorize merging or publishing a release.
+This is a vault-first interface: no automatic personal DB migration, old dashboard, snippet injection or compatibility CLI. Reuse the engine while keeping the user-facing workflow coherent. Update README.md, this guide and affected operational docs when behavior changes. Run relevant checks before a PR; describe behavior, migration implications, evidence and limits. A PR request does not authorize merging or publishing a release.

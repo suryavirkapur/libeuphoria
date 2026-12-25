@@ -1,4 +1,4 @@
-"""Libeuphoria 2: Markdown knowledge, explicit links, and existing agent intelligence."""
+"""Libeuphoria: Markdown knowledge, explicit links, and existing agent intelligence."""
 import argparse
 import json
 import os
@@ -8,7 +8,7 @@ import sys
 
 from libeuphoria import PyVault
 
-__version__ = "2.0.0"
+__version__ = "0.0.1"
 
 
 def _positive(value):

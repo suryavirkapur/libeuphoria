@@ -1,4 +1,4 @@
-> Historical 1.x material. The current 2.0 contract is in [README.md](../README.md) and [v2.md](v2.md).
+> Historical 1.x material. The current contract is in [README.md](../README.md) and [v2.md](v2.md).
 
 # Libeuphoria: Open Source Packaging & Star Strategy
 
@@ -52,7 +52,7 @@ Libeuphoria has strong fundamentals -- solid Rust core, good test coverage (94 t
 - A "Why Libeuphoria?" table against ChromaDB, Mem0, Engram would be free marketing.
 
 **7. Add badges**
-- License (MIT), PyPI version, crates.io, CI status, Python version, Rust
+- License (Apache-2.0), PyPI version, crates.io, CI status, Python version, Rust
 - Even static badges signal "this is a real project" vs. "someone's weekend hack"
 
 ---

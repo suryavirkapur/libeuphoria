@@ -20,7 +20,7 @@ See [project naming](docs/rebrand.md) for the current command, import, cache and
 
 ## Install from this checkout
 
-These instructions describe the breaking 2.0 interface. The branch does not publish or migrate an existing 1.x installation automatically. Python 3.9+ and a Rust toolchain are required for a source build; Python 3.13 is used in local verification.
+These instructions describe the current vault-first interface. Python 3.9+ and a Rust toolchain are required for a source build; Python 3.13 is used in local verification.
 
 ```bash
 python3 -m venv .venv
@@ -153,7 +153,7 @@ The example has 24 source-grounded maintainer notes and 20 frozen questions. It 
 
 ## Architecture and verification
 
-- [2.0 design and implementation plan](docs/plans/libeuphoria-v2.md)
+- [design and implementation plan](docs/plans/libeuphoria-v2.md)
 - [Operational details and limits](docs/v2.md)
 - [Live acceptance evidence](docs/v2-verification.md)
 - [Eval-gated improvement loops](docs/evals/loops/README.md)
@@ -172,8 +172,6 @@ PATH="$PWD/.venv/bin:$PATH" .venv/bin/python -m pytest libeuphoria-python/tests 
 
 Tests use real temporary files, SQLite, the native extension and CLI subprocesses. Launcher contract tests use controlled child processes; actual headless Codex runs and the small held-out retrieval experiment are recorded separately. A passing structural check is not proof of autonomous semantic correctness.
 
-## Breaking changes
+## License
 
-2.0 replaces `--db`, `store`, the old multi-section `context`, setup snippet and dashboard with the vault-first interface. It never reads or modifies `~/.claude/libeuphoria.db`. Export important 1.x records using the 1.x binary before switching, then turn selected records into atomic Markdown notes; an automatic migration is not included. The old low-level `Libeuphoria` / `PyLibeuphoria` database engine remains as retrieval plumbing, not as an alternative canonical store for 2.0 vaults.
-
-No graph database, hosted vector store, custom LLM API or orchestration framework is required.
+Apache-2.0. See [LICENSE](LICENSE).

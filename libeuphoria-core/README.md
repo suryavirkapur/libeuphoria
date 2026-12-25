@@ -1,4 +1,4 @@
-# libeuphoria-core 2.0
+# libeuphoria-core
 
 Rust implementation of a Markdown-first knowledge vault and its rebuildable SQLite retrieval index.
 
@@ -21,4 +21,4 @@ let results = vault.search(SearchQuery {
 
 The existing `Libeuphoria` SQLite engine remains available for low-level consumers. It provides FTS5, cosine vectors, RRF hybrid ranking, metadata filters and detailed database clocks. It is retrieval plumbing for a vault, not a second authoritative store for the same knowledge. Native vectors are f32 BLOBs; default model embeddings have 384 dimensions. Disable the default `embeddings` feature for a no-model build.
 
-See the [repository README](https://github.com/suryavirkapur/libeuphoria), `docs/v2.md`, and the Rust integration tests for the complete product contract. MIT licensed.
+See the [repository README](https://github.com/suryavirkapur/libeuphoria), `docs/v2.md`, and the Rust integration tests for the complete product contract. Apache-2.0 licensed.

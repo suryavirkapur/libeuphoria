@@ -1,4 +1,4 @@
-# Relevance in 2.0
+# Relevance
 
 `libeuphoria search "topic"` uses the existing Rust hybrid retrieval engine. FTS5 matches literal text (including metadata); MiniLM supplies cosine candidates; RRF combines their sub-ranks. A score is an ordering aid, not confidence or factual truth.
 
@@ -14,7 +14,7 @@ The native low-level `PyLibeuphoria.search(vector=..., min_similarity=...)` and 
 
 Vault search returns explicit linked `context` separately from ranked `matches`. A linked neighbor is not a cosine-qualified result. Graph expansion is one hop and bounded by an overall note count; metadata filters still apply.
 
-The old native engine calibration remains runnable with `scripts/eval-relevance.py`. The 2.0 experiment uses `scripts/eval-vault.py` and [v2-held-out.json](evals/v2-held-out.json) to measure the required-fact completeness of top retrieved notes before and after consolidation. These are small synthetic fixtures, not held-out production benchmarks. See [the verification report](v2-verification.md) for actual results and limitations.
+The old native engine calibration remains runnable with `scripts/eval-relevance.py`. The vault experiment uses `scripts/eval-vault.py` and [v2-held-out.json](evals/v2-held-out.json) to measure the required-fact completeness of top retrieved notes before and after consolidation. These are small synthetic fixtures, not held-out production benchmarks. See [the verification report](v2-verification.md) for actual results and limitations.
 
 ## Natural-language keyword queries
 

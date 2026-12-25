@@ -1,4 +1,4 @@
-"""Libeuphoria 2 product interface: actual commands against disposable Markdown vaults."""
+"""Libeuphoria product interface: actual commands against disposable Markdown vaults."""
 import json
 import os
 from pathlib import Path

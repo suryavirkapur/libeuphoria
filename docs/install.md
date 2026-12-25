@@ -1,8 +1,8 @@
-# Install Libeuphoria 2.0
+# Install Libeuphoria
 
-Follow the [source-build instructions](../README.md#install-from-this-checkout) in the repository README. This branch prepares version 2.0.0; it does not publish wheels, install globally, migrate the old personal database or reconfigure an agent automatically.
+Follow the [source-build instructions](../README.md#install-from-this-checkout) in the repository README. This branch prepares version 0.0.1; it does not publish wheels, install globally, migrate the old personal database or reconfigure an agent automatically.
 
-Create an isolated Python environment, install `maturin`, and run `maturin develop --release` in `libeuphoria-python`. Put that environment's `bin` directory first on `PATH`. Verify `libeuphoria --version` reports 2.0.0 and `libeuphoria --help` lists the vault-first commands.
+Create an isolated Python environment, install `maturin`, and run `maturin develop --release` in `libeuphoria-python`. Put that environment's `bin` directory first on `PATH`. Verify `libeuphoria --version` reports 0.0.1 and `libeuphoria --help` lists the vault-first commands.
 
 For literal-only operation:
 

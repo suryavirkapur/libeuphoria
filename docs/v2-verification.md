@@ -1,6 +1,6 @@
-> Historical Libeuphoria 2.0 record, preserved under its original names. Current commands and package names are documented in [the rename guide](../docs/rebrand.md).
+> Historical Libeuphoria record, preserved under its original names. Current commands and package names are documented in [the rename guide](../docs/rebrand.md).
 
-# Libeuphoria 2.0 verification
+# Libeuphoria verification
 
 Observed locally on 12 November 2026, macOS arm64, Python 3.13, source-built native extension. This report separates executable contracts, real agent behavior and limitations. It is not a production quality benchmark.
 
@@ -56,7 +56,7 @@ The final local gate passed:
 | Vault/relevance/freshness without embeddings | 24 passed (feature rerun) |
 | Native Python / CLI / dream tests | 87 passed |
 | Packaged skill equality and skill-creator validation | Passed |
-| Built 2.0.0 wheel installed into a clean environment | Native vault, add/search and installed skills passed |
+| Built 0.0.1 wheel installed into a clean environment | Native vault, add/search and installed skills passed |
 | Final native build on the committed evaluation snapshots | Required-fact completeness remained 2/5 → 5/5 |
 
 The actual dream consolidation commit was also reverted with ordinary Git, followed by reindexing: the original active notes returned and the archive disappeared. Reverting that rollback and reindexing restored the consolidated procedure and byte-identical archived evidence. The synthetic vault was clean afterward. This tested rollback of the real agent-generated change, in addition to the controlled launcher regression.
@@ -67,4 +67,4 @@ The actual dream consolidation commit was also reverted with ordinary Git, follo
 - OS/Python release matrices, power-loss durability, large-vault performance, concurrent native editing and adversarial agent behavior were not exhaustively tested.
 - Filesystem writes are atomic per note. Git preserves prior versions; there is no distributed or multi-file filesystem transaction.
 - Dream's structural checks cannot prove semantic retention or factual correctness. Inspect important changes; no automatic scheduler or blanket trust in stored instructions is introduced.
-- The 2.0 CLI is intentionally breaking. No old personal database was migrated, no release was published and no PR was merged during this work.
+- The CLI is intentionally vault-first. No old personal database was migrated, no release was published and no PR was merged during this work.

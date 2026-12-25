@@ -1,4 +1,4 @@
-> Historical 1.x material. The current 2.0 contract is in [README.md](../README.md) and [v2.md](v2.md).
+> Historical 1.x material. The current contract is in [README.md](../README.md) and [v2.md](v2.md).
 
 # Libeuphoria Launch Copy
 
@@ -65,7 +65,7 @@ After setup, Claude Code autonomously:
 - Cleans up stale memories and backfills embeddings
 
 ~195 tests (Rust integration + Python API + CLI subprocess), all real SQLite, no mocking.
-MIT licensed.
+Apache-2.0 licensed.
 
 GitHub: https://github.com/suryavirkapur/libeuphoria
 Blog post on the design principles: https://archit15singh.github.io/posts/2026-02-28-designing-cli-tools-for-ai-agents/
@@ -93,7 +93,7 @@ Rust core. Hybrid search (FTS5 + vector) with auto-dedup and decay scoring. Buil
 
 One command injects a behavioral snippet that teaches your agent when to store, search, and self-maintain its memory. Every session starts smarter than the last.
 
-Open source. MIT licensed.
+Open source. Apache-2.0 licensed.
 ```
 
 **Launch tags** (pick up to 3):
@@ -147,7 +147,7 @@ Persistent memory layer for AI coding agents. Rust core + SQLite + FTS5 full-tex
 deduplication, decay scoring, and built-in embeddings (no API keys). 43µs reads, 4.3 KB
 per memory, 8,100 writes/sec. One-command setup injects a behavioral snippet that teaches
 AI agents to autonomously store, search, and self-maintain their own memory across sessions.
-MIT licensed.
+Apache-2.0 licensed.
 ```
 
 ---
@@ -162,7 +162,7 @@ I built Libeuphoria -- a Rust-powered persistent memory layer that fits in a sin
 
 43µs reads. Zero API keys. Zero cloud. Zero config.
 
-Open source, MIT licensed.
+Open source, Apache-2.0 licensed.
 
 github.com/suryavirkapur/libeuphoria
 ```

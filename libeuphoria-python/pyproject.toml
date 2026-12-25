@@ -4,10 +4,10 @@ build-backend = "maturin"
 
 [project]
 name = "libeuphoria"
-version = "2.0.0"
+version = "0.0.1"
 description = "Local knowledge for humans and agents. Plain Markdown. Yours to keep."
 requires-python = ">=3.9"
-license = "MIT"
+license = "Apache-2.0"
 readme = "../README.md"
 keywords = ["ai", "memory", "vector-search", "sqlite", "agent"]
 classifiers = [

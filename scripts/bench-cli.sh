@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Bounded disposable-vault CLI timing. Requires installed Libeuphoria 2 and hyperfine.
+# Bounded disposable-vault CLI timing. Requires installed Libeuphoria and hyperfine.
 set -euo pipefail
 command -v hyperfine >/dev/null
 command -v libeuphoria >/dev/null
