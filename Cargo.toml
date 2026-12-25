@@ -1,0 +1,3 @@
+[workspace]
+members = ["libeuphoria-core", "libeuphoria-python"]
+resolver = "2"
