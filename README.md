@@ -175,4 +175,4 @@ Tests use real temporary files, SQLite, the native extension and CLI subprocesse
 
 ## License
 
-Apache-2.0. See [LICENSE](LICENSE).
+Apache-2.0. See [LICENSE](LICENSE). Parts come from Memori, under the MIT license in [NOTICE](NOTICE).
