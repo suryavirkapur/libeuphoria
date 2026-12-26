@@ -118,11 +118,21 @@ def cmd_index(args):
 
 
 def cmd_search(args):
+    jev = {}
+    if args.jev:
+        if not os.environ.get("JEV_API_KEY"):
+            raise ValueError("--jev needs JEV_API_KEY in the environment")
+        jev = {"jev_key": os.environ["JEV_API_KEY"],
+               "jev_base_url": os.environ.get("JEV_BASE_URL") or None,
+               "jev_model": os.environ.get("JEV_MODEL") or None}
     vault = PyVault(str(Path(args.vault).expanduser()))
     vault.index(embeddings=not args.text_only and args.limit > 0 and bool(args.query.strip()))
     result = vault.search(args.query, limit=args.limit, graph_limit=args.graph_limit,
                           text_only=args.text_only, filter={"type": args.type} if args.type else None,
-                          min_similarity=args.min_similarity)
+                          min_similarity=args.min_similarity, **jev)
+    error = result.get("jev", {}).get("error")
+    if error:
+        print(f"{error}. These are the ordinary results.", file=sys.stderr)
     _emit(result, args.json)
 
 
@@ -219,6 +229,7 @@ def main():
     p.add_argument("--graph-limit", type=_positive, default=3, help="Total extra one-hop notes; 0 disables expansion")
     p.add_argument("--text-only", action="store_true"); p.add_argument("--type")
     p.add_argument("--min-similarity", type=float, help="Raw cosine floor; literal matches remain eligible")
+    p.add_argument("--jev", action="store_true", help="Let Jev, a hosted model, pick among the matches; sends the query and up to 50 notes to it. Needs JEV_API_KEY")
     p.set_defaults(func=cmd_search)
     p = sub.add_parser("show", parents=[common], help="Read Markdown with links and derived backlinks")
     p.add_argument("id"); p.add_argument("--limit", type=_positive, default=5); p.set_defaults(func=cmd_show)

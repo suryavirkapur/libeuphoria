@@ -1438,6 +1438,7 @@ dependencies = [
  "criterion",
  "fastembed",
  "fs2",
+ "libeuphoria-recall",
  "rand 0.8.5",
  "regex",
  "rusqlite",
@@ -1458,6 +1459,14 @@ dependencies = [
  "serde",
  "serde_json",
  "uuid",
+]
+
+[[package]]
+name = "libeuphoria-recall"
+version = "0.0.1"
+dependencies = [
+ "serde_json",
+ "ureq",
 ]
 
 [[package]]

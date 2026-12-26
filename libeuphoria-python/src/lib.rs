@@ -4,6 +4,7 @@
 use std::sync::Mutex;
 use std::time::{SystemTime, UNIX_EPOCH};
 
+use libeuphoria_core::recall::jev::Client;
 use libeuphoria_core::{Freshness, InsertResult, Libeuphoria, Memory, SearchQuery, SortField};
 use pyo3::exceptions::PyRuntimeError;
 use pyo3::prelude::*;
@@ -569,7 +570,8 @@ impl PyVault {
         serialized_to_python(py, view)
     }
 
-    #[pyo3(signature = (text, limit=5, graph_limit=3, text_only=false, filter=None, min_similarity=None))]
+    /// With `jev_key` the query and candidate notes go to Jev, a hosted model, which picks among them.
+    #[pyo3(signature = (text, limit=5, graph_limit=3, text_only=false, filter=None, min_similarity=None, jev_key=None, jev_base_url=None, jev_model=None))]
     #[allow(clippy::too_many_arguments)]
     fn search(
         &self,
@@ -580,10 +582,14 @@ impl PyVault {
         text_only: bool,
         filter: Option<&Bound<'_, PyDict>>,
         min_similarity: Option<f64>,
+        jev_key: Option<&str>,
+        jev_base_url: Option<&str>,
+        jev_model: Option<&str>,
     ) -> PyResult<PyObject> {
         if text.trim().is_empty() {
             return Err(PyRuntimeError::new_err("search text must not be empty"));
         }
+        let jev = jev_key.map(|key| Client::new(key, jev_base_url, jev_model));
         let query = SearchQuery {
             text: Some(text),
             limit,
@@ -593,11 +599,12 @@ impl PyVault {
             ..Default::default()
         };
         let results = py.allow_threads(|| {
-            self.inner
-                .lock()
-                .unwrap()
-                .search(query, graph_limit)
-                .map_err(libeuphoria_err)
+            let vault = self.inner.lock().unwrap();
+            match &jev {
+                Some(jev) => vault.search_with_jev(query, graph_limit, jev),
+                None => vault.search(query, graph_limit),
+            }
+            .map_err(libeuphoria_err)
         })?;
         serialized_to_python(py, results)
     }

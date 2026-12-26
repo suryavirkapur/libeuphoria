@@ -99,10 +99,8 @@ pub fn search(conn: &rusqlite::Connection, query: SearchQuery) -> Result<Vec<Mem
 
 /// Bounded popularity plus factual age, independently of reads and tag changes.
 fn apply_access_boost(base_score: f32, access_count: i64, freshness_at: f64, now: f64) -> f32 {
-    let boost = 1.0 + (0.1 * (1.0 + access_count.max(0) as f32).ln()).min(0.5);
-    let days_since = ((now - freshness_at) / 86400.0).max(0.0) as f32;
-    let decay = (-0.01 * days_since).exp(); // half-life ~69 days
-    let adjustment = boost * decay;
+    let days_since = ((now - freshness_at) / 86400.0) as f32;
+    let adjustment = libeuphoria_recall::liveliness(access_count, days_since);
     if base_score >= 0.0 {
         base_score * adjustment
     } else {

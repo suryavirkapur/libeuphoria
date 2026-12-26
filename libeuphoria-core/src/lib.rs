@@ -14,7 +14,8 @@ pub mod storage;
 pub mod types;
 pub mod util;
 pub mod vault;
-pub use vault::{IndexReport, Note, NoteView, Vault, VaultSearch};
+pub use libeuphoria_recall as recall;
+pub use vault::{IndexReport, JevUse, Note, NoteView, Vault, VaultSearch};
 
 use std::collections::HashMap;
 

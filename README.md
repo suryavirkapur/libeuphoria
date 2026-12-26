@@ -85,6 +85,7 @@ The [vault benchmark report](docs/benchmarks/README.md) records native, CLI and 
 | `update <id> --content <body>` | Replace the body, preserving its stable ID |
 | `update <id> --meta '{"verified":true}'` | Merge top-level frontmatter fields |
 | `search "query" --limit 5 --graph-limit 3` | Hybrid matches plus at most three extra one-hop notes |
+| `search "query" --jev` | Let [Jev](docs/relevance.md#picking-with-jev), a hosted model, pick among the matches. Sends the query and up to 50 notes to TypeSafe; needs `JEV_API_KEY` |
 | `show <id> --limit 5` | Source note, outgoing links, backlinks and unresolved links |
 | `ui [--port 8765] [--no-open]` | Open the local search, source-reading and capture workspace |
 | `index` | Incrementally synchronize hashes, embeddings and links from Markdown |
