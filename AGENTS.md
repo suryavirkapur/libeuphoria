@@ -8,10 +8,11 @@ Libeuphoria combines a Rust SQLite memory engine with PyO3 bindings and a Python
 
 Run Rust commands from the repository root:
 
-- `cargo build --workspace` builds both crates.
+- `cargo build --workspace` builds all crates.
 - `cargo fmt --all -- --check` checks Rust formatting.
 - `cargo clippy --workspace --all-targets -- -D warnings` runs the CI lint checks.
 - `cargo test -p libeuphoria-core --release` runs core tests.
+- `cargo test -p libeuphoria-recall --all-features --release` tests the storage-free ranking and the Jev requests.
 - `cargo bench -p libeuphoria-core --bench vector_ops_bench` runs vector microbenchmarks.
 
 For Python development, activate a virtual environment, install `maturin` and `pytest`, then run `maturin develop --release` from `libeuphoria-python/`. From the root, run `pytest libeuphoria-python/tests/test_libeuphoria.py libeuphoria-python/tests/test_cli.py -v`. Ensure the environment's `libeuphoria` executable is first on `PATH` so CLI tests exercise your source build.

@@ -8,6 +8,7 @@ Libeuphoria is a Markdown knowledge vault with a disposable SQLite search index.
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test -p libeuphoria-core --release
+cargo test -p libeuphoria-recall --all-features --release
 cargo test -p libeuphoria-core --no-default-features --release --test vault_test --test relevance_test --test freshness_test
 python3 scripts/sync-skills.py --check
 # First create .venv with maturin and pytest, using a supported Python interpreter.
@@ -27,6 +28,8 @@ Tests use disposable files and real SQLite. CLI tests launch the environment's a
 | `libeuphoria-core/src/schema.rs` | Base v5 migrations and vault-only cache tables |
 | `libeuphoria-core/src/embed.rs` | Lazy AllMiniLM-L6-V2 singleton; keep independent of vault policy |
 | `libeuphoria-core/src/types.rs` | Shared engine records, queries and errors |
+| `libeuphoria-recall/src/rank.rs` | Storage-free ranking of short notes, for servers that keep notes in their own database |
+| `libeuphoria-recall/src/jev.rs` | Requests to and answers from Jev; the blocking client is behind the `client` feature |
 | `libeuphoria-python/src/lib.rs` | PyO3 conversion, `PyVault` and low-level `PyLibeuphoria` binding |
 | `libeuphoria-python/python/libeuphoria_cli/__init__.py` | Vault-first argparse commands and explicit local skill installation |
 | `libeuphoria-python/python/libeuphoria_cli/dream.py` | One subprocess, batch checkpoint, validation and scoped Git finalization |
@@ -47,7 +50,8 @@ Tests use disposable files and real SQLite. CLI tests launch the environment's a
 - Dream uses a dedicated Git root and one installed headless agent. Preserve normal runtime permissions. Structural validation cannot prove retained semantic meaning.
 - External source recall consumes a complete eligible snapshot and keeps its authority outside Libeuphoria. Source revisions and sync status are provenance, not semantic verification. Rebuild failures must not acknowledge partial indexes or serve removed source records. Personal adapters and cache contents stay out of this repository.
 - Commit/checkpoint only a successful validated batch. Failures retain inspectable edits and leave acknowledgement unchanged. Pending candidates remain pending.
-- Do not add a model API, scheduler, event journal, orchestration framework or graph database to implement intelligence already provided by the agent.
+- Jev is the one hosted model, and only an opinion on which notes to read. It is asked only when the caller asks for it, never by default; ordinary results come back when it fails; it never writes, archives or deletes.
+- Do not add another model API, a scheduler, event journal, orchestration framework or graph database to implement intelligence already provided by the agent.
 
 ## Retrieval details worth preserving
 

@@ -18,8 +18,11 @@ path = "src/lib.rs"
 [features]
 default = ["embeddings"]
 embeddings = ["fastembed"]
+# Search that asks Jev, a hosted model. Nothing leaves the machine unless it is called.
+jev = ["libeuphoria-recall/client"]
 
 [dependencies]
+libeuphoria-recall = { version = "0.0.1", path = "../libeuphoria-recall" }
 rusqlite = { version = "0.31", features = ["bundled", "vtab"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

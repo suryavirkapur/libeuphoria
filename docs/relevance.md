@@ -16,6 +16,18 @@ Vault search returns explicit linked `context` separately from ranked `matches`.
 
 The old native engine calibration remains runnable with `scripts/eval-relevance.py`. The vault experiment uses `scripts/eval-vault.py` and [v2-held-out.json](evals/v2-held-out.json) to measure the required-fact completeness of top retrieved notes before and after consolidation. These are small synthetic fixtures, not held-out production benchmarks. See [the verification report](v2-verification.md) for actual results and limitations.
 
+## Picking with Jev
+
+`libeuphoria search 'topic' --jev` runs the ordinary search for up to 50 candidates and asks [Jev](https://docs.typesafe.ai) whether each one helps. Matches below 0.3 are dropped, and `score` is then the probability Jev gave. It cannot find a note that the ordinary search did not bring up.
+
+| Variable | Default |
+| --- | --- |
+| `JEV_API_KEY` | none, required |
+| `JEV_BASE_URL` | `https://api.typesafe.ai/v1` |
+| `JEV_MODEL` | `jev-1.16.0` |
+
+This is the only search that sends anything away: the query and the first 4,000 characters of each candidate go to that address. When Jev fails or takes longer than five seconds, the ordinary results are returned and the reason is printed on stderr and in `jev.error`. The 0.3 cutoff is a starting point; its effect on this project's question sets has not been measured.
+
 ## Natural-language keyword queries
 
 Literal FTS5 first requires all quoted query terms. If no filtered rows match and there is more than one term, it retries with quoted terms joined by OR, retaining the same metadata filter and ranking. This deterministic fallback applies to the text leg of hybrid retrieval too. It never interprets user tokens as FTS operators. Successful all-term results keep precedence; fallback scores are still rankings, not truth or confidence.

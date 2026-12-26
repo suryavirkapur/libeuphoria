@@ -53,10 +53,22 @@ pub struct LinkedNote {
     pub via: String,
 }
 
-#[derive(Debug, Serialize)]
+#[derive(Debug, Default, Serialize)]
 pub struct VaultSearch {
     pub matches: Vec<VaultHit>,
     pub context: Vec<LinkedNote>,
+    /// Only there when Jev was asked. Then a score is the probability that the note helps.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub jev: Option<JevUse>,
+}
+
+/// What asking Jev came to. With an `error` the matches are those of the ordinary search.
+#[derive(Debug, Default, Serialize)]
+pub struct JevUse {
+    pub asked: usize,
+    pub tokens: usize,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub error: Option<String>,
 }
 
 pub struct Vault {
@@ -452,12 +464,78 @@ impl Vault {
 
     pub fn search(&self, query: SearchQuery, graph_limit: usize) -> Result<VaultSearch> {
         let filter = query.filter.clone();
+        let memories = self.index.search(query)?;
+        self.with_context(memories, filter, graph_limit)
+    }
+
+    /// The ordinary search finds candidates, and Jev says which of them help and how likely. Sends the
+    /// query and the beginning of up to `JEV_CANDIDATES` notes to the service of `jev`. When Jev does not
+    /// answer, the result is that of `search`, and says why.
+    #[cfg(feature = "jev")]
+    pub fn search_with_jev(
+        &self,
+        mut query: SearchQuery,
+        graph_limit: usize,
+        jev: &libeuphoria_recall::jev::Client,
+    ) -> Result<VaultSearch> {
+        use libeuphoria_recall::jev::{Picking, ANSWERS, FITS_FROM};
+        use libeuphoria_recall::Note as Candidate;
+        const JEV_CANDIDATES: usize = 50;
+
+        let (limit, filter) = (query.limit, query.filter.clone());
+        let text = query.text.clone().unwrap_or_default();
+        if limit == 0 || text.trim().is_empty() {
+            return self.search(query, graph_limit);
+        }
+        query.limit = limit.max(JEV_CANDIDATES);
+        let mut found = self.index.search(query)?;
+        let candidates: Vec<Candidate> = found
+            .iter()
+            .map(|memory| Candidate {
+                id: &memory.id,
+                text: &memory.content,
+                ..Candidate::default()
+            })
+            .collect();
+        let order: Vec<usize> = (0..candidates.len().min(JEV_CANDIDATES)).collect();
+        let picking = Picking::new(&candidates, &order, ANSWERS);
+        let mut used = JevUse {
+            asked: picking.questions().len(),
+            ..JevUse::default()
+        };
+        if used.asked > 0 {
+            match jev.ask(&text, picking.questions()) {
+                Ok(answer) => {
+                    used.tokens = answer.tokens;
+                    found = picking
+                        .picked(&answer.odds, FITS_FROM)
+                        .into_iter()
+                        .map(|(at, odds)| crate::Memory {
+                            score: odds,
+                            ..found[at].clone()
+                        })
+                        .collect();
+                }
+                Err(error) => used.error = Some(error),
+            }
+        }
+        found.truncate(limit);
+        let mut result = self.with_context(found, filter, graph_limit)?;
+        result.jev = Some(used);
+        Ok(result)
+    }
+
+    fn with_context(
+        &self,
+        memories: Vec<crate::Memory>,
+        filter: Option<Value>,
+        graph_limit: usize,
+    ) -> Result<VaultSearch> {
         let mut matches = Vec::new();
         let mut context = Vec::new();
         let mut seen = HashSet::new();
-        let memories = self.index.search(query)?;
         if memories.is_empty() {
-            return Ok(VaultSearch { matches, context });
+            return Ok(VaultSearch::default());
         }
         let notes = self.note_map()?;
         for memory in memories {
@@ -484,7 +562,11 @@ impl Vault {
                 }
             }
         }
-        Ok(VaultSearch { matches, context })
+        Ok(VaultSearch {
+            matches,
+            context,
+            jev: None,
+        })
     }
 }
 

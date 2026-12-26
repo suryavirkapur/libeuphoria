@@ -28,6 +28,9 @@ jobs:
       - name: cargo test
         run: cargo test -p libeuphoria-core --release
 
+      - name: Recall crate
+        run: cargo test -p libeuphoria-recall --all-features --release
+
       - name: Relevance without embeddings
         run: cargo test -p libeuphoria-core --no-default-features --release --test relevance_test --test vault_test
 

@@ -1,0 +1,16 @@
+[package]
+name = "libeuphoria-recall"
+version = "0.0.1"
+edition = "2021"
+description = "Storage-free recall for short notes: multilingual ranking and optional Jev judgments"
+license = "Apache-2.0"
+repository = "https://github.com/suryavirkapur/libeuphoria"
+readme = "README.md"
+
+[features]
+# A blocking HTTP client for Jev. Without it this crate does no I/O at all.
+client = ["dep:ureq"]
+
+[dependencies]
+serde_json = "1"
+ureq = { version = "2.12", default-features = false, features = ["json", "tls"], optional = true }
